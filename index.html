@@ -1,0 +1,720 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teddy Hub Key</title>
+
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+body{
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ overflow:hidden;
+ font-family:'Segoe UI',Arial,sans-serif;
+ color:white;
+ background:#090711;
+}
+
+body:before{
+ content:"";
+ position:fixed;
+ inset:-50%;
+ background:
+ radial-gradient(circle at 30% 30%,#65249c55,transparent 35%),
+ radial-gradient(circle at 70% 70%,#a020c455,transparent 35%);
+ animation:bgmove 12s ease-in-out infinite alternate;
+ pointer-events:none;
+}
+
+@keyframes bgmove{
+ to{transform:translate(5%,5%) scale(1.15)}
+}
+
+/* LOADING SCREEN */
+
+.loader{
+ position:fixed;
+ inset:0;
+ z-index:100;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ background:#0c0815;
+ transition:.7s;
+}
+
+.loader.hide{
+ opacity:0;
+ visibility:hidden;
+ pointer-events:none;
+}
+
+/* TEDDY BEAR 3D */
+
+.loadbear{
+ width:145px;
+ height:145px;
+ position:relative;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ animation:bearJump 1.8s ease-in-out infinite;
+ filter:drop-shadow(0 0 25px #a855f799);
+}
+
+.bear3d{
+ position:relative;
+ width:112px;
+ height:112px;
+}
+
+.bear-head{
+ position:absolute;
+ width:100px;
+ height:95px;
+ left:6px;
+ top:12px;
+ border-radius:45% 45% 48% 48%;
+ background:linear-gradient(
+  145deg,#e9c5ff 0%,#b66bea 40%,#7026a9 100%
+ );
+ box-shadow:
+ inset 7px 7px 13px #ffffff55,
+ inset -8px -9px 15px #37105288,
+ 0 12px 25px #0007;
+ z-index:2;
+}
+
+.ear{
+ position:absolute;
+ width:43px;
+ height:43px;
+ top:0;
+ border-radius:50%;
+ background:linear-gradient(145deg,#e9c5ff,#8c3bc4);
+ box-shadow:
+ inset 4px 4px 8px #ffffff66,
+ inset -4px -5px 8px #45126766;
+}
+
+.ear.left{left:0}
+.ear.right{right:0}
+
+.ear:after{
+ content:"";
+ position:absolute;
+ width:23px;
+ height:23px;
+ border-radius:50%;
+ background:#a65acb;
+ top:10px;
+ left:10px;
+}
+
+.bear-eye{
+ position:absolute;
+ top:35px;
+ width:9px;
+ height:12px;
+ background:#27132e;
+ border-radius:50%;
+ box-shadow:0 0 5px #fff5;
+}
+
+.bear-eye.left{left:27px}
+.bear-eye.right{right:27px}
+
+.bear-cheek{
+ position:absolute;
+ top:51px;
+ width:15px;
+ height:8px;
+ border-radius:50%;
+ background:#ff9bcf;
+ filter:blur(2px);
+ opacity:.8;
+}
+
+.bear-cheek.left{left:10px}
+.bear-cheek.right{right:10px}
+
+.bear-muzzle{
+ position:absolute;
+ width:43px;
+ height:31px;
+ left:50%;
+ bottom:10px;
+ transform:translateX(-50%);
+ border-radius:50%;
+ background:linear-gradient(145deg,#fff1e8,#e8c9e8);
+}
+
+.bear-nose{
+ position:absolute;
+ top:6px;
+ left:50%;
+ transform:translateX(-50%);
+ width:13px;
+ height:9px;
+ border-radius:50%;
+ background:#48213f;
+}
+
+.bear-mouth{
+ position:absolute;
+ top:14px;
+ left:50%;
+ transform:translateX(-50%);
+ width:12px;
+ height:8px;
+ border-bottom:2px solid #48213f;
+ border-radius:50%;
+}
+
+.bear-shadow{
+ position:absolute;
+ bottom:0;
+ width:65px;
+ height:9px;
+ background:#a855f755;
+ filter:blur(7px);
+ border-radius:50%;
+ animation:shadowMove 1.8s ease-in-out infinite;
+}
+
+@keyframes bearJump{
+ 0%,100%{transform:translateY(0) rotate(0)}
+ 45%{transform:translateY(-13px) rotate(-4deg)}
+ 65%{transform:translateY(-10px) rotate(4deg)}
+}
+
+@keyframes shadowMove{
+ 0%,100%{transform:scale(1);opacity:.8}
+ 50%{transform:scale(.65);opacity:.35}
+}
+
+/* LOADING TEXT */
+
+.loadtitle{
+ margin:15px;
+ color:#d8b4fe;
+ letter-spacing:4px;
+ font-size:20px;
+ font-weight:900;
+ text-shadow:0 0 15px #a855f7;
+}
+
+.loadbar{
+ width:170px;
+ height:4px;
+ border-radius:10px;
+ background:#332044;
+ overflow:hidden;
+}
+
+.loadbar:after{
+ content:"";
+ display:block;
+ height:100%;
+ width:40%;
+ background:#c084fc;
+ box-shadow:0 0 15px #c084fc;
+ animation:loading 1.1s infinite;
+}
+
+@keyframes loading{
+ from{transform:translateX(-100%)}
+ to{transform:translateX(350%)}
+}
+
+/* PARTICLES */
+
+.particles{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+}
+
+.particles span{
+ position:absolute;
+ width:4px;
+ height:4px;
+ border-radius:50%;
+ background:#d8b4fe;
+ box-shadow:0 0 12px #c084fc;
+ animation:float 8s infinite ease-in-out;
+}
+
+@keyframes float{
+ 0%,100%{transform:translateY(0);opacity:.1}
+ 50%{transform:translateY(-100px);opacity:1}
+}
+
+/* TIMER */
+
+.timer{
+ position:fixed;
+ top:17px;
+ right:15px;
+ z-index:5;
+ padding:10px 13px;
+ border:1px solid #a855f755;
+ border-radius:12px;
+ background:#1b1028dd;
+ backdrop-filter:blur(12px);
+ box-shadow:0 0 20px #9333ea22;
+ font-size:11px;
+ color:#d8b4fe;
+}
+
+.timer strong{
+ display:block;
+ margin-top:4px;
+ font-size:15px;
+ color:white;
+ letter-spacing:2px;
+}
+
+/* MAIN CARD */
+
+.card{
+ position:relative;
+ z-index:2;
+ width:90%;
+ max-width:420px;
+ padding:35px 26px;
+ text-align:center;
+ border-radius:27px;
+ border:1px solid #a855f766;
+ background:linear-gradient(145deg,#21152fee,#100b1df5);
+ backdrop-filter:blur(20px);
+ box-shadow:0 0 65px #9333ea28,0 25px 70px #0009;
+ animation:appear .9s ease;
+}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(35px) scale(.94)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+/* MAIN BEAR LOGO */
+
+.logo-bear{
+ width:94px;
+ height:94px;
+ margin:0 auto 17px;
+ position:relative;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ border-radius:30px;
+ background:linear-gradient(145deg,#d8b4fe,#9333ea 60%,#581c87);
+ box-shadow:0 12px 30px #9333ea66,inset 0 3px 8px #fff7;
+ animation:logoFloat 3s ease-in-out infinite;
+}
+
+.logo-bear:before,
+.logo-bear:after{
+ content:"";
+ position:absolute;
+ width:32px;
+ height:32px;
+ top:-7px;
+ border-radius:50%;
+ background:linear-gradient(145deg,#d8b4fe,#9333ea);
+ border:3px solid #c084fc;
+ z-index:-1;
+}
+
+.logo-bear:before{left:5px}
+.logo-bear:after{right:5px}
+
+.logo-face{
+ width:69px;
+ height:67px;
+ background:linear-gradient(145deg,#fff1df,#e8c9ad);
+ border-radius:46% 46% 48% 48%;
+ position:relative;
+ box-shadow:inset 0 -5px 8px #9d6c4933;
+}
+
+.logo-eye{
+ position:absolute;
+ top:24px;
+ width:7px;
+ height:9px;
+ border-radius:50%;
+ background:#382337;
+}
+
+.logo-eye.left{left:17px}
+.logo-eye.right{right:17px}
+
+.logo-muzzle{
+ position:absolute;
+ bottom:9px;
+ left:50%;
+ transform:translateX(-50%);
+ width:30px;
+ height:22px;
+ border-radius:50%;
+ background:#fff0dc;
+}
+
+.logo-nose{
+ position:absolute;
+ top:4px;
+ left:50%;
+ transform:translateX(-50%);
+ width:11px;
+ height:7px;
+ border-radius:50%;
+ background:#51303b;
+}
+
+.logo-mouth{
+ position:absolute;
+ top:10px;
+ left:50%;
+ transform:translateX(-50%);
+ width:8px;
+ height:5px;
+ border-bottom:2px solid #51303b;
+ border-radius:50%;
+}
+
+@keyframes logoFloat{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-6px)}
+}
+
+/* TITLE */
+
+h1{
+ font-size:34px;
+ font-weight:950;
+ letter-spacing:1px;
+ background:linear-gradient(90deg,#fff,#d8b4fe,#a855f7,#f0abfc);
+ background-size:200%;
+ -webkit-background-clip:text;
+ -webkit-text-fill-color:transparent;
+ animation:shine 4s linear infinite;
+}
+
+@keyframes shine{
+ to{background-position:200% center}
+}
+
+.subtitle{
+ color:#a99bbd;
+ font-size:10px;
+ letter-spacing:4px;
+ margin:10px 0 25px;
+}
+
+.line{
+ height:1px;
+ background:linear-gradient(90deg,transparent,#a855f7,transparent);
+ margin-bottom:25px;
+}
+
+.label{
+ text-align:left;
+ color:#c4b5fd;
+ font-size:12px;
+ font-weight:bold;
+ letter-spacing:1.5px;
+ margin-bottom:11px;
+}
+
+.keybox{
+ padding:17px 12px;
+ border-radius:13px;
+ background:#0b0813;
+ border:1px solid #8748b8;
+ box-shadow:inset 0 0 20px #9333ea12;
+ color:#e9d5ff;
+ font-size:13px;
+ line-height:1.7;
+ overflow-wrap:anywhere;
+ user-select:all;
+ transition:.3s;
+}
+
+.keybox:hover{
+ border-color:#d8b4fe;
+ box-shadow:0 0 20px #9333ea44;
+}
+
+/* COPY BUTTON */
+
+.copy{
+ margin-top:16px;
+ width:100%;
+ padding:15px;
+ border:1px solid #c084fc;
+ border-radius:12px;
+ background:linear-gradient(100deg,#9333ea,#c026d3);
+ color:white;
+ font-size:14px;
+ font-weight:900;
+ letter-spacing:2px;
+ cursor:pointer;
+ transition:.3s;
+ box-shadow:0 5px 25px #9333ea45;
+}
+
+.copy:hover{
+ transform:translateY(-4px);
+ box-shadow:0 10px 30px #a855f777;
+}
+
+.copy:active{transform:scale(.96)}
+
+.status{
+ margin-top:14px;
+ min-height:18px;
+ font-size:12px;
+ color:#c4b5fd;
+}
+
+.footer{
+ margin-top:25px;
+ padding-top:17px;
+ border-top:1px solid #ffffff12;
+ color:#786b8b;
+ font-size:10px;
+ letter-spacing:2px;
+}
+
+@media(max-width:480px){
+ .card{padding:30px 21px}
+ h1{font-size:29px}
+ .timer{top:12px;right:10px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADING -->
+
+<div class="loader" id="loader">
+
+ <div class="loadbear">
+  <div class="bear3d">
+   <div class="ear left"></div>
+   <div class="ear right"></div>
+
+   <div class="bear-head">
+    <div class="bear-eye left"></div>
+    <div class="bear-eye right"></div>
+
+    <div class="bear-cheek left"></div>
+    <div class="bear-cheek right"></div>
+
+    <div class="bear-muzzle">
+     <div class="bear-nose"></div>
+     <div class="bear-mouth"></div>
+    </div>
+   </div>
+  </div>
+
+  <div class="bear-shadow"></div>
+ </div>
+
+ <div class="loadtitle">TEDDY HUB</div>
+ <div class="loadbar"></div>
+
+</div>
+
+<!-- PARTICLES -->
+
+<div class="particles" id="particles"></div>
+
+<!-- TIMER -->
+
+<div class="timer">
+ KEY EXPIRES IN
+ <strong id="countdown">24:00:00</strong>
+</div>
+
+<!-- MAIN -->
+
+<div class="card">
+
+ <div class="logo-bear">
+  <div class="logo-face">
+   <span class="logo-eye left"></span>
+   <span class="logo-eye right"></span>
+
+   <div class="logo-muzzle">
+    <div class="logo-nose"></div>
+    <div class="logo-mouth"></div>
+   </div>
+  </div>
+ </div>
+
+ <h1>Teddy Hub Key</h1>
+
+ <p class="subtitle">PREMIUM ACCESS SYSTEM</p>
+
+ <div class="line"></div>
+
+ <div class="label">YOUR ACCESS KEY</div>
+
+ <div class="keybox" id="key"></div>
+
+ <button class="copy" onclick="copyKey()">
+  ◈ &nbsp; COPY KEY
+ </button>
+
+ <div class="status" id="status"></div>
+
+ <div class="footer">
+  TEDDY HUB © 2026 · PREMIUM
+ </div>
+
+</div>
+
+<script>
+const PREFIX = "TeddyHub";
+const SUFFIX = "hsk";
+const DURATION = 24 * 60 * 60 * 1000;
+
+const CHARS =
+"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+
+/* GENERATE KEY */
+
+function makeKey(){
+ let middle = "";
+
+ for(let i=0;i<24;i++){
+  middle += CHARS[
+   Math.floor(Math.random()*CHARS.length)
+  ];
+ }
+
+ return PREFIX + middle + SUFFIX;
+}
+
+/* KEY STORAGE */
+
+function getKey(){
+ let savedKey = localStorage.getItem("teddy_key");
+ let expiry = Number(
+  localStorage.getItem("teddy_expiry")
+ );
+ let now = Date.now();
+
+ if(!savedKey || !expiry || now >= expiry){
+  savedKey = makeKey();
+  expiry = now + DURATION;
+
+  localStorage.setItem("teddy_key",savedKey);
+  localStorage.setItem("teddy_expiry",String(expiry));
+ }
+
+ return savedKey;
+}
+
+/* COUNTDOWN */
+
+function updateTimer(){
+ let expiry = Number(
+  localStorage.getItem("teddy_expiry")
+ );
+
+ let remaining = Math.max(0,expiry-Date.now());
+
+ if(remaining <= 0){
+  getKey();
+
+  document.getElementById("key").textContent =
+  localStorage.getItem("teddy_key");
+
+  expiry = Number(
+   localStorage.getItem("teddy_expiry")
+  );
+
+  remaining = Math.max(0,expiry-Date.now());
+ }
+
+ let h = Math.floor(remaining/3600000);
+ let m = Math.floor((remaining%3600000)/60000);
+ let s = Math.floor((remaining%60000)/1000);
+
+ document.getElementById("countdown").textContent =
+ [h,m,s].map(x=>String(x).padStart(2,"0")).join(":");
+}
+
+/* COPY KEY */
+
+function copyKey(){
+ const key = localStorage.getItem("teddy_key");
+
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(key).then(()=>{
+   document.getElementById("status").textContent =
+   "✓ KEY COPIED SUCCESSFULLY!";
+  }).catch(()=>fallbackCopy(key));
+ }else{
+  fallbackCopy(key);
+ }
+}
+
+function fallbackCopy(key){
+ const area = document.createElement("textarea");
+ area.value = key;
+ document.body.appendChild(area);
+ area.select();
+ document.execCommand("copy");
+ area.remove();
+
+ document.getElementById("status").textContent =
+ "✓ KEY COPIED SUCCESSFULLY!";
+}
+
+/* INITIALIZE */
+
+document.getElementById("key").textContent = getKey();
+
+updateTimer();
+setInterval(updateTimer,1000);
+
+/* LOADING */
+
+window.addEventListener("load",()=>{
+ setTimeout(()=>{
+  document.getElementById("loader").classList.add("hide");
+ },1800);
+});
+
+/* PARTICLES */
+
+for(let i=0;i<55;i++){
+ const p = document.createElement("span");
+
+ p.style.left = Math.random()*100+"%";
+ p.style.top = Math.random()*100+"%";
+ p.style.animationDelay = Math.random()*8+"s";
+ p.style.animationDuration =
+ (4+Math.random()*8)+"s";
+
+ document.getElementById("particles").appendChild(p);
+}
+</script>
+
+</body>
+</html>
